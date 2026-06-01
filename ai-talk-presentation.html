@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI: More Than Just ChatGPT</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/moon.min.css" />
+  <style>
+    :root {
+      --accent: #64b5f6;
+      --accent2: #a5d6a7;
+      --muted: #b0bec5;
+    }
+
+    .reveal .slides section {
+      text-align: left;
+    }
+
+    .reveal h1 {
+      font-size: 2em;
+      color: var(--accent);
+      text-align: center;
+    }
+
+    .reveal h2 {
+      font-size: 1.5em;
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 8px;
+    }
+
+    .reveal h3 {
+      font-size: 1.1em;
+      color: var(--accent2);
+      margin-bottom: 0.3em;
+    }
+
+    .reveal .slides section ul {
+      line-height: 1.4em;
+      margin-bottom: 0.2em;
+      margin: 0 0 0 0;
+    }
+
+    .reveal .slides section li {
+      font-size: 0.74em !important;
+      margin-bottom: 0.1em;
+      line-height: 1.35em;
+    }
+
+    .reveal p {
+      font-size: 0.76em;
+      line-height: 1.4em;
+      margin: 0.2em 0;
+    }
+
+    .joke {
+      background: rgba(100, 181, 246, 0.1);
+      border-left: 4px solid var(--accent);
+      border-radius: 4px;
+      padding: 6px 10px;
+      margin-top: 8px;
+      font-style: italic;
+      font-size: 0.68em;
+      color: #cfd8dc;
+      line-height: 1.35em;
+    }
+
+    .note {
+      background: rgba(165, 214, 167, 0.1);
+      border-left: 4px solid var(--accent2);
+      border-radius: 4px;
+      padding: 5px 10px;
+      margin-top: 6px;
+      font-size: 0.65em;
+      color: #cfd8dc;
+      line-height: 1.35em;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(100, 181, 246, 0.2);
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      padding: 2px 12px;
+      font-size: 0.65em;
+      color: var(--accent);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      font-size: 0.78em;
+      margin-bottom: 0.2em;
+    }
+
+    .card p, .card li {
+      font-size: 0.68em;
+      line-height: 1.35em;
+      margin-bottom: 0.1em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.72em;
+      margin-top: 12px;
+    }
+
+    th {
+      background: rgba(100, 181, 246, 0.2);
+      color: var(--accent);
+      padding: 8px 12px;
+      text-align: left;
+    }
+
+    td {
+      padding: 7px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    tr:hover td {
+      background: rgba(255,255,255,0.04);
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .big-emoji {
+      font-size: 1.5em;
+      text-align: center;
+      display: block;
+      margin: 6px 0;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9em;
+      margin-top: -12px;
+    }
+
+    .presenter {
+      text-align: center;
+      color: var(--accent2);
+      font-size: 0.8em;
+      margin-top: 20px;
+    }
+
+    .timer {
+      position: fixed;
+      bottom: 16px;
+      right: 20px;
+      font-size: 0.6em;
+      color: var(--muted);
+      opacity: 0.6;
+      font-family: monospace;
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .big-statement {
+      font-size: 1.3em;
+      text-align: center;
+      color: #eceff1;
+      line-height: 1.5em;
+      margin-top: 30px;
+    }
+
+    .reveal .progress {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- SLIDE 1: TITLE -->
+      <section>
+        <br><br>
+        <h1>AI: More Than Just ChatGPT</h1>
+        <p class="subtitle">A friendly tour of the AI landscape</p>
+        <br>
+        <p class="presenter">Borano Llana · PhD Candidate · University of Rhode Island<br>
+        <span style="color: var(--muted); font-size:0.85em;">North Kingstown Free Library · June 2026</span></p>
+
+        <aside class="notes">
+          Warm welcome. Ask the audience: "How many of you have used ChatGPT, or talked to an AI before?" — show of hands. Great icebreaker, sets the tone.
+        </aside>
+      </section>
+
+      <!-- SLIDE 2: WHAT COMES TO MIND -->
+      <section>
+        <h2>When You Hear "AI"...</h2>
+        <p>What's the first thing that comes to mind?</p>
+
+        <div class="two-col" style="margin-top:20px;">
+          <div class="card center">
+            <span class="big-emoji">🤖</span>
+            <p><strong>The Terminator</strong><br>Sci-fi robots taking over</p>
+          </div>
+          <div class="card center">
+            <span class="big-emoji">💬</span>
+            <p><strong>ChatGPT</strong><br>The helpful chatbot</p>
+          </div>
+        </div>
+
+        <div class="joke">
+            Before we start: I did NOT ask ChatGPT to write this presentation. I tried, and it responded with a 4-paragraph essay about itself. So here we are.
+        </div>
+
+        <aside class="notes">
+          Both reactions are understandable. Neither is the full picture. Today we zoom out and see the whole map.
+        </aside>
+      </section>
+
+      <!-- SLIDE 3: CHATGPT IS AN LLM -->
+      <section>
+        <h2>Let's Start Where You Already Are</h2>
+        <p>ChatGPT is a product made by a company called <span class="highlight">OpenAI</span>.</p>
+        <p>It belongs to a family of AI called <span class="highlight">Large Language Models</span> or <span class="highlight">LLMs</span>.</p>
+        <br>
+        <div class="note">
+          Think of ChatGPT as the most famous face of a very large family. Like how "Google" became the word people use for all web search engines, ChatGPT became the word for all AI.
+        </div>
+
+        <aside class="notes">
+          Clarify: ChatGPT ≠ AI. Just like "Kleenex" ≠ all tissues. It's a brand name that became a shorthand.
+        </aside>
+      </section>
+
+      <!-- SLIDE 4: WHAT IS AN LLM -->
+      <section>
+        <h2>LLMs: Autocomplete That Read the Internet</h2>
+
+        <div class="two-col">
+          <div>
+            <h3>What does "Large Language Model" mean?</h3>
+            <ul>
+              <li><span class="highlight">Large</span> — trained on billions of pages of text</li>
+              <li><span class="highlight">Language</span> — it works with words and sentences</li>
+              <li><span class="highlight">Model</span> — a math system that learned patterns</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Core idea</h3>
+            <p><em>"Given these words... what word comes next?"</em></p>
+            <p>Done billions of times, at massive scale, the result feels like real conversation.</p>
+          </div>
+        </div>
+
+        <div class="joke">
+          LLMs are the world's most well-read person who has never actually experienced anything. They've read about pizza but never tasted one. Which honestly explains some of their cooking advice.
+        </div>
+
+        <aside class="notes">
+          Key point: it doesn't "understand" — it predicts. Very, very well. But there's a difference between understanding and pattern-matching.
+        </aside>
+      </section>
+
+      <!-- SLIDE 5: WHAT LLMS ARE GOOD AT -->
+      <section>
+        <h2>Where LLMs Shine</h2>
+
+        <div class="two-col">
+          <ul>
+            <li>Answering questions</li>
+            <li>Writing emails &amp; essays</li>
+            <li>Summarizing long documents</li>
+          </ul>
+          <ul>
+            <li>Translating languages</li>
+            <li>Brainstorming ideas</li>
+            <li>Explaining complex topics simply</li>
+          </ul>
+        </div>
+
+        <br>
+        <p class="big-statement">But here's the thing:<br><span class="highlight">language is just ONE thing humans do.</span></p>
+
+        <aside class="notes">
+          Transition: AI has been quietly getting very good at a lot more than language. Let's meet the rest of the family.
+        </aside>
+      </section>
+
+      <!-- SLIDE 6: THE BIG REVEAL -->
+      <section>
+        <h2>AI Is Not One Thing. It's a Whole Ecosystem.</h2>
+        <br>
+        <div class="two-col">
+          <div class="card center">
+            <span class="big-emoji">🗣️</span>
+            <p>Language &amp; Chat<br><span class="tag">LLM</span></p>
+          </div>
+          <div class="card center">
+            <span class="big-emoji">🎨</span>
+            <p>Art &amp; Design<br><span class="tag">Image Gen</span></p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card center">
+            <span class="big-emoji">🔬</span>
+            <p>Science &amp; Medicine<br><span class="tag">Predictive AI</span></p>
+          </div>
+          <div class="card center">
+            <span class="big-emoji">🎮</span>
+            <p>Games &amp; Strategy<br><span class="tag">Reinforcement Learning</span></p>
+          </div>
+        </div>
+
+        <aside class="notes">
+          LLMs are one species in a very large zoo. Different AIs are trained for completely different tasks. Let's meet some of the residents.
+        </aside>
+      </section>
+
+      <!-- SLIDE 7: AI FOR DESIGN -->
+      <section>
+        <h2>🎨 The AI Artist</h2>
+        <p>
+          <span class="tag">Midjourney</span>
+          <span class="tag">DALL-E</span>
+          <span class="tag">Adobe Firefly</span>
+          <span class="tag">Stable Diffusion</span>
+        </p>
+        <div class="two-col">
+          <div>
+            <h3>How it works</h3>
+            <p>You describe what you want in plain English. The AI generates an image — in seconds.</p>
+            <p><em>"A minimalist coffee shop logo, earthy tones, modern"</em> → 10 design concepts instantly.</p>
+          </div>
+          <div>
+            <h3>Real use cases</h3>
+            <ul>
+              <li>Small business logo concepts</li>
+              <li>Game concept art &amp; environments</li>
+              <li>Marketing visuals</li>
+              <li>Photo editing (Adobe Photoshop)</li>
+            </ul>
+          </div>
+        </div>
+
+
+        <aside class="notes">
+          Adobe has baked image AI directly into Photoshop. Designers use it to speed up ideation, not replace the entire process.
+        </aside>
+      </section>
+
+      <!-- SLIDE 8: AI FOR CODE -->
+      <section>
+        <h2>💻 The AI Programmer</h2>
+        <p>
+          <span class="tag">Claude Code</span>
+          <span class="tag">GitHub Copilot</span>
+          <span class="tag">Cursor</span>
+          <span class="tag">Amazon CodeWhisperer</span>
+        </p>
+        <div class="two-col">
+          <div>
+            <h3>How it works</h3>
+            <p>Trained on millions of open-source code repositories. As you type, it suggests the next lines of code, catches bugs, and explains what existing code does.</p>
+          </div>
+          <div>
+            <h3>Real use case</h3>
+            <p>A developer starts typing a function. The AI finishes it, writes the tests, and explains edge cases. Work that takes 20 minutes done in 2.</p>
+          </div>
+        </div>
+
+
+        <aside class="notes">
+          This is one of the most widely adopted AI tools in industry right now. Most large software companies have rolled it out to their dev teams.
+        </aside>
+      </section>
+
+      <!-- SLIDE 9: AI FOR SCIENCE -->
+      <section>
+        <h2>🔬 The AI Scientist</h2>
+        <p>
+          <span class="tag">AlphaFold (DeepMind)</span>
+          <span class="tag">Med-PaLM (Google)</span>
+          <span class="tag">Isomorphic Labs</span>
+        </p>
+        <div class="two-col">
+          <div>
+            <h3>AlphaFold: a 50-year problem</h3>
+            <p>Proteins are molecules that do almost everything in your body. Their shape determines their function.</p>
+            <p>Figuring out how a protein folds in 3D space used to take years per protein. AlphaFold does it in minutes.</p>
+          </div>
+          <div>
+            <h3>Why it matters</h3>
+            <ul>
+              <li>In 2022, it mapped nearly every known protein</li>
+              <li>A task that would have taken humanity thousands of years</li>
+              <li>Scientists are now using it to design new medicines</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="notes">
+          This is arguably the most impactful AI breakthrough of the last decade. Not ChatGPT — a protein folder. Great moment to show how diverse AI impact is.
+        </aside>
+      </section>
+
+      <!-- SLIDE 10: AI FOR MUSIC -->
+      <section>
+        <h2>🎵 The AI Composer</h2>
+        <p>
+          <span class="tag">Suno</span>
+          <span class="tag">Udio</span>
+          <span class="tag">ElevenLabs</span>
+          <span class="tag">Adobe Podcast</span>
+        </p>
+        <div class="two-col">
+          <div>
+            <h3>What it can do</h3>
+            <ul>
+              <li>Generate full songs with vocals from a text prompt</li>
+              <li>Clone a voice from a short audio clip</li>
+              <li>Remove background noise from any recording</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Real use case</h3>
+            <p>A podcaster records in their noisy apartment. Adobe Podcast AI cleans it up to broadcast quality in one click.</p>
+            <p>Type <em>"upbeat jazz tune with a melancholy bridge, 90 seconds"</em> → full song in under a minute.</p>
+          </div>
+        </div>
+
+
+        <aside class="notes">
+          ElevenLabs voice cloning is incredibly powerful — and raises real questions about consent and deepfakes. Good conversation starter if the audience wants to go deeper.
+        </aside>
+      </section>
+
+      <!-- SLIDE 11: AI FOR GAMES -->
+      <section>
+        <h2>🎮 The AI Gamer (Not How You Think)</h2>
+        <p>
+          <span class="tag">AlphaGo (DeepMind)</span>
+          <span class="tag">AlphaZero</span>
+          <span class="tag">OpenAI Five</span>
+        </p>
+        <div class="two-col">
+          <div>
+            <h3>Reinforcement Learning</h3>
+            <p>These AIs learn by playing millions of games against themselves — no human data, no instructions. Just trial, error, and reward.</p>
+          </div>
+          <div>
+            <h3>What they achieved</h3>
+            <ul>
+              <li><strong>AlphaGo (2016)</strong>: beat the world Go champion</li>
+              <li><strong>AlphaZero</strong>: taught itself chess from scratch in 4 hours, then beat every chess engine ever built</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note">
+          Go has more possible board positions than atoms in the observable universe. This was considered impossible for AI to master until it wasn't.
+        </div>
+
+        <aside class="notes">
+          Zero language ability. Completely different architecture from ChatGPT. The techniques learned here are now being applied to robotics, drug discovery, and logistics.
+        </aside>
+      </section>
+
+      <!-- SLIDE 12: THE MAP -->
+      <section>
+        <h2>Different Tools for Different Jobs</h2>
+        <p style="font-size:0.75em; color: var(--muted);">Like tools in a toolbox; the right AI for the right task.</p>
+
+        <table>
+          <tr>
+            <th>Task</th>
+            <th>Type of AI</th>
+            <th>Examples</th>
+          </tr>
+          <tr>
+            <td>Writing / Q&amp;A</td>
+            <td>Large Language Model</td>
+            <td>ChatGPT, Claude, Gemini</td>
+          </tr>
+          <tr>
+            <td>Images &amp; Design</td>
+            <td>Image Generation</td>
+            <td>Midjourney, DALL-E, Firefly</td>
+          </tr>
+          <tr>
+            <td>Code</td>
+            <td>Code Model</td>
+            <td>GitHub Copilot, Cursor</td>
+          </tr>
+          <tr>
+            <td>Science / Biology</td>
+            <td>Predictive / Structural</td>
+            <td>AlphaFold, Med-PaLM</td>
+          </tr>
+          <tr>
+            <td>Music &amp; Audio</td>
+            <td>Audio Generation</td>
+            <td>Suno, Udio, ElevenLabs</td>
+          </tr>
+          <tr>
+            <td>Games / Strategy</td>
+            <td>Reinforcement Learning</td>
+            <td>AlphaGo, AlphaZero</td>
+          </tr>
+        </table>
+
+        <aside class="notes">
+          Pause here. Let it land. The point: asking "what is AI good at?" is like asking "what are tools good at?" — depends entirely on which tool.
+        </aside>
+      </section>
+
+      <!-- SLIDE 13: REALITY CHECK -->
+      <section>
+        <h2>Let's Keep It Real</h2>
+        <div class="two-col">
+          <div class="card">
+            <h3>What AI still struggles with</h3>
+            <ul>
+              <li>It <strong>predicts</strong>, it doesn't <strong>understand</strong></li>
+              <li>It can be confidently wrong (<em>hallucination</em>)</li>
+              <li>No common sense about the physical world</li>
+              <li>No lived experience</li>
+              <li>Only as unbiased as its training data</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>The "sandwich" test</h3>
+            <p>Ask an AI what it <em>feels</em> like to eat a sandwich.</p>
+            <p>It will give you a five-paragraph essay. None of it will be wrong, exactly.</p>
+            <p>But it has never been hungry a day in its life.</p>
+          </div>
+        </div>
+
+        <div class="joke">
+          "AI is the most overestimated technology in the short term, and possibly the most underestimated in the long term. Which is a polite way of saying: nobody really knows."
+        </div>
+
+        <aside class="notes">
+          This is important for a general audience — balance the excitement with honesty. AI is a tool, not magic. Always verify important information it gives you.
+        </aside>
+      </section>
+
+      <!-- SLIDE 14: TAKEAWAYS + Q&A -->
+      <section>
+        <h2>What To Take Home</h2>
+        <div style="display: grid; grid-template-columns: 1fr; gap: 10px;">
+          <div class="card">
+            <span class="tag">1</span> <strong>AI ≠ ChatGPT</strong>. It's a whole ecosystem of different tools, techniques, and capabilities.
+          </div>
+          <div class="card">
+            <span class="tag">2</span> <strong>Different AIs = different superpowers</strong>. Don't judge all of AI by one chatbot.
+          </div>
+          <div class="card">
+            <span class="tag">3</span> <strong>AI is a tool</strong>, the most important question isn't "what can AI do?" but <em>"what do we want it to do?"</em>
+          </div>
+        </div>
+        <p class="center" style="color: var(--accent2); font-size: 0.8em;">
+          The goal wasn't to make you an AI expert.<br>The goal was to make you <strong>less afraid of the map</strong>, and more curious about exploring it.
+        </p>
+
+        <aside class="notes">
+          Open Q&A. Common questions: Is AI going to take my job? Is AI conscious? Who controls it? What should I be worried about? All great discussion points.
+        </aside>
+      </section>
+
+      <!-- SLIDE 15: WHAT WE DO AT IACR -->
+      <section>
+        <h2>What We Do at the URI AI Lab</h2>
+        <p style="color: var(--muted); font-size: 0.74em;">Preparing Rhode Island for a world shaped by AI.</p>
+        <div class="two-col" style="margin-top: 12px;">
+          <div>
+            <h3>Our Mission</h3>
+            <p>The URI AI Lab prepares students, faculty, and the broader Rhode Island community for a world shaped by artificial intelligence.</p>
+          </div>
+          <div>
+            <h3>How We Do It</h3>
+            <p>Through hands-on workshops, cutting-edge research, and open collaboration, the Lab builds AI literacy across disciplines while keeping ethics, fairness, and social responsibility in every conversation.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 16: IACR PROJECTS -->
+      <section>
+        <h2>Our Research Projects</h2>
+        <div class="two-col">
+          <div class="card">
+            <h3>Iceberg Reconstruction</h3>
+            <p>Students are using neural networks to reconstruct icebergs in Disko Bay. Working with Russell Shomberg of URI GSO, the goal is to model iceberg parameters.</p>
+          </div>
+          <div class="card">
+            <h3>Small Business Project</h3>
+            <p>The URI AI Lab is working with small businesses in Rhode Island to help them integrate AI into their workflows and adopt new technology.</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <h3>Fish Classification</h3>
+            <p>Students are using AI to advance fish identification. Trained models classify fish and parse through video footage from deep sea cameras.</p>
+          </div>
+          <div class="card">
+            <h3>Student Learning Survey</h3>
+            <p>A campus-wide survey gauges student perspectives on AI, how students use AI at URI and what concerns or improvements exist.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 17: WORKSHOPS -->
+      <section>
+        <h2>Workshops</h2>
+        <p>The URI AI Lab offers workshops every semester covering:</p>
+        <div class="two-col">
+          <ul>
+            <li>Machine Learning</li>
+            <li>Deep Learning</li>
+            <li>Data Science</li>
+          </ul>
+          <ul>
+            <li>Generative AI</li>
+            <li>Programming Languages</li>
+            <li>R &amp; Python</li>
+          </ul>
+        </div>
+        <div class="note" style="margin-top: 14px;">
+          Open to students, faculty, and the broader Rhode Island community with no prior experience required.
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Timing indicator -->
+  <div class="timer" id="timer">⏱ 0:00</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      slideNumber: 'c/t',
+      progress: true,
+      controls: true,
+      center: false,
+      transition: 'slide',
+      transitionSpeed: 'fast',
+      plugins: []
+    });
+
+    // Simple presentation timer
+    let startTime = null;
+    const timerEl = document.getElementById('timer');
+
+    document.addEventListener('keydown', (e) => {
+      if (!startTime && (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'ArrowDown')) {
+        startTime = Date.now();
+        setInterval(() => {
+          const elapsed = Math.floor((Date.now() - startTime) / 1000);
+          const m = Math.floor(elapsed / 60);
+          const s = elapsed % 60;
+          timerEl.textContent = `⏱ ${m}:${s.toString().padStart(2, '0')}`;
+          if (elapsed > 1500) timerEl.style.color = '#ef9a9a'; // red after 25 min
+        }, 1000);
+      }
+    });
+  </script>
+</body>
+</html>
